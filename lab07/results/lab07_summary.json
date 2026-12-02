@@ -1,0 +1,201 @@
+{
+  "task1_baseline_teacher": {
+    "total_params": 963210,
+    "test_acc_pct": 93.13,
+    "dense_size_kb": 3773.1,
+    "sparse_size_kb": 24568.4,
+    "latency_bs1_ms": 3.298,
+    "latency_bs64_ms": 56.961,
+    "macs_millions": 29.95,
+    "train_time_s": 925.7
+  },
+  "task2_3_pruning": {
+    "global_unstructured": [
+      {
+        "target_sparsity": 0.0,
+        "actual_zero_pct": 0.0,
+        "acc_before_ft_pct": 93.13,
+        "acc_after_ft_pct": 93.13,
+        "dense_size_kb": 3773.1,
+        "sparse_size_kb": 24568.4,
+        "latency_bs1_ms": 3.298,
+        "nonzero_macs_m": 29.95
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_zero_pct": 24.96,
+        "acc_before_ft_pct": 93.08,
+        "acc_after_ft_pct": 92.46,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 18839.4,
+        "latency_bs1_ms": 3.291,
+        "nonzero_macs_m": 24.83
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_zero_pct": 49.92,
+        "acc_before_ft_pct": 92.83,
+        "acc_after_ft_pct": 92.56,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 13099.9,
+        "latency_bs1_ms": 3.285,
+        "nonzero_macs_m": 19.65
+      },
+      {
+        "target_sparsity": 0.75,
+        "actual_zero_pct": 74.87,
+        "acc_before_ft_pct": 91.23,
+        "acc_after_ft_pct": 92.53,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 7079.0,
+        "latency_bs1_ms": 3.227,
+        "nonzero_macs_m": 13.01
+      },
+      {
+        "target_sparsity": 0.9,
+        "actual_zero_pct": 89.85,
+        "acc_before_ft_pct": 73.8,
+        "acc_after_ft_pct": 92.85,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 2970.6,
+        "latency_bs1_ms": 3.332,
+        "nonzero_macs_m": 6.39
+      },
+      {
+        "target_sparsity": 0.95,
+        "actual_zero_pct": 94.84,
+        "acc_before_ft_pct": 53.54,
+        "acc_after_ft_pct": 92.29,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 1526.8,
+        "latency_bs1_ms": 3.747,
+        "nonzero_macs_m": 3.68
+      }
+    ],
+    "layerwise_unstructured": [
+      {
+        "target_sparsity": 0.0,
+        "actual_zero_pct": 0.0,
+        "acc_before_ft_pct": 93.13,
+        "acc_after_ft_pct": 93.13,
+        "dense_size_kb": 3773.1,
+        "sparse_size_kb": 24568.4,
+        "latency_bs1_ms": 3.298,
+        "nonzero_macs_m": 29.95
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_zero_pct": 24.96,
+        "acc_before_ft_pct": 90.93,
+        "acc_after_ft_pct": 92.46,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 18430.7,
+        "latency_bs1_ms": 3.892,
+        "nonzero_macs_m": 22.46
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_zero_pct": 49.92,
+        "acc_before_ft_pct": 76.7,
+        "acc_after_ft_pct": 92.46,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 12293.1,
+        "latency_bs1_ms": 3.254,
+        "nonzero_macs_m": 14.97
+      },
+      {
+        "target_sparsity": 0.75,
+        "actual_zero_pct": 74.87,
+        "acc_before_ft_pct": 22.26,
+        "acc_after_ft_pct": 92.37,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 6155.6,
+        "latency_bs1_ms": 3.26,
+        "nonzero_macs_m": 7.49
+      },
+      {
+        "target_sparsity": 0.9,
+        "actual_zero_pct": 89.85,
+        "acc_before_ft_pct": 10.03,
+        "acc_after_ft_pct": 89.75,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 2472.8,
+        "latency_bs1_ms": 3.24,
+        "nonzero_macs_m": 2.99
+      },
+      {
+        "target_sparsity": 0.95,
+        "actual_zero_pct": 94.84,
+        "acc_before_ft_pct": 10.0,
+        "acc_after_ft_pct": 70.25,
+        "dense_size_kb": 3773.0,
+        "sparse_size_kb": 1245.3,
+        "latency_bs1_ms": 3.227,
+        "nonzero_macs_m": 1.5
+      }
+    ],
+    "structured_l2": [
+      {
+        "target_sparsity": 0.0,
+        "actual_zero_pct": 0.0,
+        "acc_before_ft_pct": 93.13,
+        "acc_after_ft_pct": 93.13,
+        "masked_dense_size_kb": 3773.1,
+        "masked_latency_bs1_ms": 3.298,
+        "physically_pruned_size_kb": 3773.1,
+        "physically_pruned_latency_bs1_ms": 3.298,
+        "nonzero_macs_m": 29.95
+      },
+      {
+        "target_sparsity": 0.1,
+        "actual_zero_pct": 3.89,
+        "acc_before_ft_pct": 90.66,
+        "acc_after_ft_pct": 92.23,
+        "masked_dense_size_kb": 3773.1,
+        "masked_latency_bs1_ms": 3.24,
+        "physically_pruned_size_kb": 3262.3,
+        "physically_pruned_latency_bs1_ms": 3.061,
+        "nonzero_macs_m": 26.97
+      },
+      {
+        "target_sparsity": 0.25,
+        "actual_zero_pct": 9.58,
+        "acc_before_ft_pct": 73.19,
+        "acc_after_ft_pct": 92.31,
+        "masked_dense_size_kb": 3773.1,
+        "masked_latency_bs1_ms": 3.238,
+        "physically_pruned_size_kb": 2564.3,
+        "physically_pruned_latency_bs1_ms": 2.782,
+        "nonzero_macs_m": 22.61
+      },
+      {
+        "target_sparsity": 0.5,
+        "actual_zero_pct": 19.17,
+        "acc_before_ft_pct": 23.92,
+        "acc_after_ft_pct": 91.84,
+        "masked_dense_size_kb": 3773.1,
+        "masked_latency_bs1_ms": 3.224,
+        "physically_pruned_size_kb": 1535.6,
+        "physically_pruned_latency_bs1_ms": 2.234,
+        "nonzero_macs_m": 15.27
+      }
+    ]
+  },
+  "task4_distillation": {
+    "student_params": 98666,
+    "student_size_kb": 393.3,
+    "student_latency_bs1_ms": 0.828,
+    "student_latency_bs64_ms": 3.118,
+    "student_macs_millions": 1.99,
+    "standalone_student_acc_pct": 91.66,
+    "standalone_train_time_s": 370.8,
+    "distilled_student_acc_pct": 91.79,
+    "distilled_train_time_s": 297.5,
+    "kd_gain_pct": 0.13,
+    "hyperparams": {
+      "T": 4.0,
+      "alpha": 0.5,
+      "epochs": 6
+    }
+  }
+}
