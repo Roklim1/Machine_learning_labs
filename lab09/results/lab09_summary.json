@@ -1,0 +1,220 @@
+{
+  "task1_protocol": {
+    "workload": "Single-sample inference (1x1x28x28) on Fashion-MNIST CNN",
+    "metrics": [
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "latency_p99_ms",
+      "throughput_samples_per_sec"
+    ],
+    "warmup_iters": 10,
+    "measurement_repetitions": 100,
+    "seed": 42,
+    "hardware": {
+      "os": "Windows-10-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+      "physical_cores": 16,
+      "logical_cores": 22,
+      "ram_gb": 31.5
+    },
+    "controlled_conditions": [
+      "Laptop plugged into AC power, background apps closed",
+      "Fixed random seed = 42 and deterministic input tensor",
+      "10 warm-up iterations discarded before 100 timed repetitions",
+      "Explicit torch.set_num_threads() control per experiment"
+    ]
+  },
+  "task6_codecarbon": {
+    "country_iso": "POL",
+    "training_run": {
+      "epochs": 2,
+      "duration_s": 171.69,
+      "energy_wh": 2.5896,
+      "emissions_g_co2eq": 1.6398
+    },
+    "inference_run": {
+      "num_samples": 10000,
+      "duration_s": 7.67,
+      "energy_wh": 0.115785,
+      "emissions_g_co2eq": 0.073319,
+      "energy_per_1k_samples_mwh": 11.5785
+    }
+  },
+  "task2_single_sample": {
+    "first_cold_call_ms": 4.6342,
+    "warmup_mean_ms": 3.5686,
+    "cold_to_p50_ratio": 1.71,
+    "p50_ms": 2.7116,
+    "p95_ms": 3.359,
+    "p99_ms": 3.6747,
+    "mean_ms": 2.8082,
+    "std_ms": 0.3148,
+    "throughput_samples_per_sec": 368.8
+  },
+  "task3_batch_scaling": [
+    {
+      "batch_size": 1,
+      "p50_batch_ms": 2.5664,
+      "latency_per_sample_ms": 2.5664,
+      "throughput_samples_per_sec": 389.6,
+      "gain_vs_prev_pct": 0.0
+    },
+    {
+      "batch_size": 2,
+      "p50_batch_ms": 3.5909,
+      "latency_per_sample_ms": 1.7954,
+      "throughput_samples_per_sec": 557.0,
+      "gain_vs_prev_pct": 43.0
+    },
+    {
+      "batch_size": 4,
+      "p50_batch_ms": 4.9036,
+      "latency_per_sample_ms": 1.2259,
+      "throughput_samples_per_sec": 815.7,
+      "gain_vs_prev_pct": 46.4
+    },
+    {
+      "batch_size": 8,
+      "p50_batch_ms": 7.2954,
+      "latency_per_sample_ms": 0.9119,
+      "throughput_samples_per_sec": 1096.6,
+      "gain_vs_prev_pct": 34.4
+    },
+    {
+      "batch_size": 16,
+      "p50_batch_ms": 8.3661,
+      "latency_per_sample_ms": 0.5229,
+      "throughput_samples_per_sec": 1912.5,
+      "gain_vs_prev_pct": 74.4
+    },
+    {
+      "batch_size": 32,
+      "p50_batch_ms": 13.8639,
+      "latency_per_sample_ms": 0.4332,
+      "throughput_samples_per_sec": 2308.2,
+      "gain_vs_prev_pct": 20.7
+    },
+    {
+      "batch_size": 64,
+      "p50_batch_ms": 25.1032,
+      "latency_per_sample_ms": 0.3922,
+      "throughput_samples_per_sec": 2549.5,
+      "gain_vs_prev_pct": 10.5
+    },
+    {
+      "batch_size": 128,
+      "p50_batch_ms": 49.0628,
+      "latency_per_sample_ms": 0.3833,
+      "throughput_samples_per_sec": 2608.9,
+      "gain_vs_prev_pct": 2.3
+    }
+  ],
+  "task4_thread_scaling": [
+    {
+      "threads": 1,
+      "p50_batch64_ms": 111.8724,
+      "achieved_speedup": 1.0,
+      "ideal_speedup": 1.0,
+      "efficiency_pct": 100.0
+    },
+    {
+      "threads": 2,
+      "p50_batch64_ms": 57.1827,
+      "achieved_speedup": 1.96,
+      "ideal_speedup": 2.0,
+      "efficiency_pct": 97.8
+    },
+    {
+      "threads": 4,
+      "p50_batch64_ms": 31.9394,
+      "achieved_speedup": 3.5,
+      "ideal_speedup": 4.0,
+      "efficiency_pct": 87.6
+    },
+    {
+      "threads": 8,
+      "p50_batch64_ms": 18.032,
+      "achieved_speedup": 6.2,
+      "ideal_speedup": 8.0,
+      "efficiency_pct": 77.6
+    },
+    {
+      "threads": 22,
+      "p50_batch64_ms": 24.9633,
+      "achieved_speedup": 4.48,
+      "ideal_speedup": 22.0,
+      "efficiency_pct": 20.4
+    }
+  ],
+  "task5_roofline": {
+    "matmul": [
+      {
+        "n": 128,
+        "p50_ms": 0.1596,
+        "achieved_gflops": 26.28,
+        "arithmetic_intensity_flops_per_byte": 21.33
+      },
+      {
+        "n": 256,
+        "p50_ms": 0.4554,
+        "achieved_gflops": 73.68,
+        "arithmetic_intensity_flops_per_byte": 42.67
+      },
+      {
+        "n": 512,
+        "p50_ms": 2.4523,
+        "achieved_gflops": 109.46,
+        "arithmetic_intensity_flops_per_byte": 85.33
+      },
+      {
+        "n": 1024,
+        "p50_ms": 15.6941,
+        "achieved_gflops": 136.83,
+        "arithmetic_intensity_flops_per_byte": 170.67
+      },
+      {
+        "n": 2048,
+        "p50_ms": 109.7424,
+        "achieved_gflops": 156.55,
+        "arithmetic_intensity_flops_per_byte": 341.33
+      }
+    ],
+    "elementwise_add": {
+      "num_elements_N": 16777216,
+      "bytes_moved_mb": 192.0,
+      "p50_ms": 7.2139,
+      "achieved_bandwidth_gbs": 27.91,
+      "achieved_gflops": 2.33,
+      "arithmetic_intensity_flops_per_byte": 0.0833
+    },
+    "peak_observed_gflops": 156.55,
+    "peak_observed_bandwidth_gbs": 27.91,
+    "ridge_point_flops_per_byte": 5.61
+  },
+  "task7_runtime_comparison": {
+    "threads_used": 22,
+    "independent_runs": 5,
+    "pytorch_p50_runs_ms": [
+      1.3666,
+      1.0197,
+      1.0585,
+      0.9084,
+      0.9516
+    ],
+    "onnx_p50_runs_ms": [
+      0.5103,
+      0.1708,
+      0.1658,
+      0.1654,
+      0.1756
+    ],
+    "pytorch_mean_p50_ms": 1.061,
+    "pytorch_run_std_ms": 0.1615,
+    "onnx_mean_p50_ms": 0.2376,
+    "onnx_run_std_ms": 0.1364,
+    "speedup_ratio": 4.47,
+    "abs_diff_ms": 0.8234,
+    "combined_run_std_ms": 0.2979,
+    "exceeds_run_to_run_variation": true
+  }
+}
