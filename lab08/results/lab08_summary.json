@@ -1,0 +1,97 @@
+{
+  "backend": "fbgemm",
+  "task1_manual_quant": {
+    "tensor_name": "fc1.weight",
+    "tensor_shape": [
+      256,
+      1152
+    ],
+    "results": {
+      "8_bit": {
+        "per_tensor_mse": 9e-08,
+        "per_channel_mse": 3e-08,
+        "mse_reduction_ratio": 2.8
+      },
+      "4_bit": {
+        "per_tensor_mse": 2.815e-05,
+        "per_channel_mse": 1.014e-05,
+        "mse_reduction_ratio": 2.78
+      },
+      "2_bit": {
+        "per_tensor_mse": 0.00055314,
+        "per_channel_mse": 0.00038626,
+        "mse_reduction_ratio": 1.43
+      }
+    }
+  },
+  "task2_3_ptq": {
+    "baseline": {
+      "params": 390858,
+      "acc_pct": 92.13,
+      "size_kb": 1535.7,
+      "latency_bs1_ms": 1.886
+    },
+    "dynamic_int8": {
+      "acc_pct": 92.14,
+      "size_kb": 665.6,
+      "latency_bs1_ms": 2.244
+    },
+    "static_int8_calib500": {
+      "acc_pct": 92.16,
+      "size_kb": 399.8,
+      "latency_bs1_ms": 1.489
+    }
+  },
+  "task4_onnx": {
+    "onnx_file": "teacher_fp32.onnx",
+    "onnx_size_kb": 1527.0,
+    "max_abs_diff": 2.38e-06,
+    "within_1e4": true,
+    "ort_latency_bs1_ms": 0.244,
+    "pytorch_latency_bs1_ms": 1.886
+  },
+  "task5_combined_table": [
+    {
+      "name": "Baseline (FP32)",
+      "acc_pct": 92.13,
+      "size_kb": 1535.7,
+      "latency_ms": 1.886
+    },
+    {
+      "name": "Pruned (75%)",
+      "acc_pct": 91.9,
+      "size_kb": 1535.6,
+      "latency_ms": 1.685
+    },
+    {
+      "name": "Distilled (FP32)",
+      "acc_pct": 90.53,
+      "size_kb": 393.4,
+      "latency_ms": 1.305
+    },
+    {
+      "name": "Dynamic Quant",
+      "acc_pct": 92.14,
+      "size_kb": 665.6,
+      "latency_ms": 2.244
+    },
+    {
+      "name": "Static Quant",
+      "acc_pct": 92.16,
+      "size_kb": 399.8,
+      "latency_ms": 1.489
+    },
+    {
+      "name": "Pruned + Quant",
+      "acc_pct": 91.85,
+      "size_kb": 399.8,
+      "latency_ms": 1.416
+    },
+    {
+      "name": "Distilled + Quant",
+      "acc_pct": 90.5,
+      "size_kb": 110.2,
+      "latency_ms": 1.472
+    }
+  ]
+}

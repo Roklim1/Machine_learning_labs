@@ -1,0 +1,63 @@
+{
+  "project": "Real-Time F1 Tire Degradation & Pit-Stop Predictor",
+  "student": {
+    "name": "Aliaksandr Rudzenia",
+    "id": "72786"
+  },
+  "dataset": {
+    "total_clean_laps": 30552,
+    "train_windows_2022_2024": 16370,
+    "val_windows_2025": 2753,
+    "test_windows_2025": 2432,
+    "window_size": 5,
+    "num_features": 10
+  },
+  "deployment_constraints": {
+    "max_latency_ms": 50.0,
+    "max_size_kb": 5120.0,
+    "target_quantized_size_kb": 1536.0,
+    "all_constraints_met": true
+  },
+  "models": [
+    {
+      "model": "Baseline Teacher (PyTorch FP32)",
+      "params": 93378,
+      "size_kb": 375.9,
+      "latency_p50_ms": 0.8373,
+      "latency_p99_ms": 1.0575,
+      "deg_mae_s": 0.0239,
+      "pit_f1": 0.5094,
+      "pit_roc_auc": 0.9458
+    },
+    {
+      "model": "Distilled Student (PyTorch FP32)",
+      "params": 4202,
+      "size_kb": 20.3,
+      "latency_p50_ms": 0.1412,
+      "latency_p99_ms": 0.1835,
+      "deg_mae_s": 0.0477,
+      "pit_f1": 0.5293,
+      "pit_roc_auc": 0.9452
+    },
+    {
+      "model": "Student ONNX (FP32)",
+      "params": 4202,
+      "size_kb": 18.7,
+      "latency_p50_ms": 0.0162,
+      "latency_p99_ms": 0.0192,
+      "deg_mae_s": 0.0477,
+      "pit_f1": 0.5293,
+      "pit_roc_auc": 0.9452
+    },
+    {
+      "model": "Student ONNX (INT8 Quantized)",
+      "params": 4202,
+      "size_kb": 13.2,
+      "latency_p50_ms": 0.0304,
+      "latency_p99_ms": 0.0357,
+      "deg_mae_s": 0.051,
+      "pit_f1": 0.5249,
+      "pit_roc_auc": 0.9451
+    }
+  ]
+}
