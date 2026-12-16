@@ -9,7 +9,7 @@ client = TestClient(app)
 
 def test_health_endpoint():
     resp = client.get("/health")
-    assert resp.status_code == 500
+    assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
     assert body["model_loaded"] is True
